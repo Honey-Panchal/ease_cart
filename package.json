@@ -1,0 +1,19 @@
+{
+  "name": "ease-cart",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EaseCart \u2014 electronics & gadgets e-commerce demo (React + Express + SQLite + Stripe test mode)",
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client && npm run db:reset",
+    "dev": "concurrently -k -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "db:reset": "npm run db:reset --prefix server",
+    "typecheck": "npm run typecheck --prefix server && npm run typecheck --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
